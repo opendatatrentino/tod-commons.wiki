@@ -25,11 +25,43 @@ Notice that code generation should be done automatically by your IDE when you sa
 
 **Logging**: We use native Java logging (JUL), there's no need to have extra dependencies such as SLF4J. 
 
+### Testing
+
+Tests are normal Junit tests which are run during the build. todo write how to enable logging during testing.
+
+#### Snapshot testing
+
+WARNING: SNAPSHOTS ARE DEVELOPMENT VERSION THAT CAN CHANGE AT ANY TIME, DO NOT USE IT IN PRODUCTION
+
+Snapshots are deployed to sonatype repositories. To use snapshots them in Maven, add this to your pom.xml:
+
+```
+  <repositories>
+    <repository>
+        <id>sonatype-nexus-snapshots</id>
+        <name>project</name>
+        <url>https://oss.sonatype.org/content/repositories/snapshots/</url>            
+    </repository>        
+</repositories>
+```
+
+in the _dependencies_ section, add:
+
+```        
+    <dependency>
+      <groupId>eu.trentorise.opendata</groupId>
+      <artifactId>odt-commons</artifactId>
+      <version>X.Y.Z-SNAPSHOT</version>
+    </dependency>
+```
+where X.Y.Z is the current version
+
+
 ### Deployment  
 
 #### Snapshot deployment 
 
-Snapshot deployment is done on Sonatype: https://oss.sonatype.org/content/repositories/snapshots/eu/trentorise/opendata/jackan/
+Snapshot deployment is done on Sonatype: https://oss.sonatype.org/content/repositories/snapshots/eu/trentorise/opendata/odt-commons/
 
 ```
     mvn clean deploy
