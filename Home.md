@@ -6,7 +6,8 @@ ___________________________
 
 ### Introduction
 
-Odt Commons is a Java library to hold utility shared in manye OpenData in Trentino projects, such as logging, exception handling, immutability, build information, 
+Odt Commons is a Java library to hold utility classes shared in many OpenData in Trentino projects.
+Inside you can find methods to handle logging, exception handling, immutability, build information.
 
 ### Usage
 
