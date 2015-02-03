@@ -54,7 +54,7 @@ in the _dependencies_ section, add:
       <version>X.Y.Z-SNAPSHOT</version>
     </dependency>
 ```
-where X.Y.Z is the current version
+where _X.Y.Z_ is the current version
 
 
 ### Deployment  
@@ -67,6 +67,19 @@ Snapshot deployment is done on Sonatype: https://oss.sonatype.org/content/reposi
     mvn clean deploy
 ```
 
-#### Release
+#### Releasing
 
-todo write how to do release on Maven Central/Github
+So far we only tried releasing from a Windows environment. Since Windows, Maven and Git don't play well together, we resorted to this hacky commands sequence:
+
+```
+mvn -DpushChanges=false release:clean release:prepare -Darguments=-Dgpg.passphrase=YOUR_GPG_PASSPHRASE
+
+git push origin master
+
+git push origin odt-commons-X.Y.Z
+
+mvn release:perform -Darguments=-Dgpg.passphrase=YOUR_GPG_PASSPHRASE -Dmaven.wagon.http.ssl.allowall=true
+```
+
+where _X.Y.Z_ is the version you are trying to publish and _YOUR_GPG_PASSPHRASE_ is... your gpg passphrase
+
