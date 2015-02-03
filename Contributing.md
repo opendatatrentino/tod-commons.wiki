@@ -50,7 +50,7 @@ in the _dependencies_ section, add:
 ```        
     <dependency>
       <groupId>eu.trentorise.opendata</groupId>
-      <artifactId>odt-commons</artifactId>
+      <artifactId>commons</artifactId>
       <version>X.Y.Z-SNAPSHOT</version>
     </dependency>
 ```
@@ -61,7 +61,7 @@ where X.Y.Z is the current version
 
 #### Snapshot deployment 
 
-Snapshot deployment is done on Sonatype: https://oss.sonatype.org/content/repositories/snapshots/eu/trentorise/opendata/odt-commons/
+Snapshot deployment is done on Sonatype: https://oss.sonatype.org/content/repositories/snapshots/eu/trentorise/opendata/commons/
 
 ```
     mvn clean deploy
