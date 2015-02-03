@@ -21,7 +21,7 @@ Notice that code generation should be done automatically by your IDE when you sa
 
 **Collections**: For collections we prefer <a href="https://code.google.com/p/guava-libraries/wiki/ImmutableCollectionsExplained" target="_blank"> Guava's immutable collections </a>
 
-**Null values**: Null values are generally avoided and empty objects used instead. When no good empty object is found (for example for dates), we use  <a href="https://code.google.com/p/guava-libraries/wiki/UsingAndAvoidingNullExplained#Optional">Guava's _Optional&lt;T&gt;</a> The few fields that can be null are marked with JSR-305 _@Nullable_ annotation. 
+**Null values**: Null values are generally avoided and empty objects used instead. When no good empty object is found (for example for dates), we use  <a href="https://code.google.com/p/guava-libraries/wiki/UsingAndAvoidingNullExplained#Optional">Guava's Optional&lt;T&gt;</a> The few fields that can be null are marked with JSR-305 @Nullable annotation. 
 
 **Logging**: We use native Java logging (JUL), there's no need to have extra dependencies such as SLF4J. 
 
