@@ -49,8 +49,8 @@ in the _dependencies_ section, add:
 
 ```        
     <dependency>
-      <groupId>eu.trentorise.opendata</groupId>
-      <artifactId>commons</artifactId>
+      <groupId>eu.trentorise.opendata.commons</groupId>
+      <artifactId>odt-commons</artifactId>
       <version>X.Y.Z-SNAPSHOT</version>
     </dependency>
 ```
