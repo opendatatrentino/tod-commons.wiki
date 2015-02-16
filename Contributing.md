@@ -61,7 +61,8 @@ where _X.Y.Z_ is the current version
 
 #### Snapshot deployment 
 
-Snapshot deployment is done on Sonatype: https://oss.sonatype.org/content/repositories/snapshots/eu/trentorise/opendata/commons/
+Snapshot deployment is done on Sonatype: 
+<a href="https://oss.sonatype.org/content/repositories/snapshots/eu/trentorise/opendata/commons/" target="_blank">https://oss.sonatype.org/content/repositories/snapshots/eu/trentorise/opendata/commons/</a>
 
 ```
     mvn clean deploy
