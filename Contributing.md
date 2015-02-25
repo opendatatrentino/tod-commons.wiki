@@ -5,6 +5,7 @@
 
 [Deployment](Contributing#deployment)
 
+[Documentation](Contributing#documentation)
 _________________________
 
 
@@ -84,3 +85,24 @@ mvn release:perform -Darguments=-Dgpg.passphrase=YOUR_GPG_PASSPHRASE -Dmaven.wag
 
 where _X.Y.Z_ is the version you are trying to publish and _YOUR_GPG_PASSPHRASE_ is... your gpg passphrase
 
+### Documentation
+
+#### Desiderata: 
+* Along with each release there should be a publication of the current wiki snapshot to the corresponding Github pages project repository, without the 'Contributing' stuff and with links to code on github pointing to correct commit. 
+
+#### Problems:
+* Github wikis are clunky, they are certainly ill suited for long technical documents. And we will have many to publish, along many repositories. 
+* markdown to html conversion may be not so easy. 
+
+#### Possible HTML5 only solutions:
+
+##### <a href="http://www.w3.org/respec/"> ReSpec </a> 
+* it's the system also used for W3C specs
+* lightweight 
+* practically browser only
+* should automatically  generate TOC
+
+##### <a href="https://github.com/oreillymedia/HTMLBook">HTMLBook</a> 
+* specs endorsed by O'Reilly to produce digital books
+* young
+* still no tool to generate TOC
