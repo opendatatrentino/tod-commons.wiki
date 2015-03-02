@@ -8,7 +8,7 @@
 [Documentation](Contributing#documentation)
 _________________________
 
-This wiki only holds information for people wishing to contribute to Odt commons library. For users, please refer to [the project website](http://opendatatrentino.github.io/odt-commons)
+This wiki only holds information for people wishing to contribute to Odt commons library. For users, please refer to [the user docs template](https://github.com/opendatatrentino/odt-commons/blob/master/docs/x.y/index.md)
 
 ### Guidelines
 
