@@ -88,4 +88,4 @@ where _X.Y.Z_ is the version you are trying to publish and _YOUR_GPG_PASSPHRASE_
 
 ### Documentation
 
-For documentation we use the program [Jadoc](https://github.com/opendatatrentino/jadoc) and follow its guidelines 
+For documentation we use the program <a href="https://github.com/opendatatrentino/jedoc" target="_blank">Jedoc</a> and follow its guidelines
