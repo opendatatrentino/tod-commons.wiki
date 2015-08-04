@@ -28,7 +28,7 @@ When a feature is not satisfactorily covered by vanilla Java 7 we use <a href="h
 For collections we prefer <a href="https://code.google.com/p/guava-libraries/wiki/ImmutableCollectionsExplained" target="_blank"> Guava's immutable collections </a>
 
 ##### Null values
-Null values are generally avoided and empty objects used instead. When no good empty object is found (for example for dates), we use null, marking type with JSR-305 @Nullable annotation (we considered using <a href="https://code.google.com/p/guava-libraries/wiki/UsingAndAvoidingNullExplained#Optional">Guava's Optional&lt;T&gt;</a> but is a bit verbose and might give issues with json serialization)
+Null values are generally avoided and empty objects used instead. When no good empty object is found (for example for dates), we use `null`, marking type with JSR-305 `@Nullable` annotation (we considered using <a href="https://code.google.com/p/guava-libraries/wiki/UsingAndAvoidingNullExplained#Optional">Guava's Optional&lt;T&gt;</a> but is a bit verbose and might give issues with json serialization)
 
 ##### Logging
 We use native Java logging (JUL), there's no need to have extra dependencies such as SLF4J.
@@ -41,21 +41,27 @@ ICU4J MessageFormat</a> is adopted for localized string templates (although ther
 
 <a href="https://code.google.com/p/gettext-commons/" target="_blank">Gettext Java</a> is suggested.
 
-todo write more
+todo actually Java Unified Expression language used by Validation api may also be a good option... todo write more.
 
 ##### Dates and time
 
-We would like to have immutable objects to represent points in time, intervals, durations, and partial dates.
+We would like to have
 
-Generally speaking in Java there are 4 ways to handle time: 
+* represent points in time, intervals, durations, and partial dates
+* immutable objects
+* store the original date as string if it is expressed in natural language and cannot be converted to machine readable format
 
-**Date and Calendar**: These classes are quite deprecated and not immutable. They also don't handle partial dates.
-**String**: Using ISO 8061 encoding it's possible to define points in time, partial dates, intervals and durations. It's obviously easy to serialize. In Javascript 
+Generally speaking in Java there are 4 ways to handle time:
+
+**Date and Calendar**: These classes are deprecated and not immutable. They also don't handle partial dates. Date is always UTC (number of milliseconds since the Unix epoch, which occurred at midnight January 1st 1970, UTC.) while Calendar can store the timezone. Careful with `Date.toString()`, which will use local timezone. More to read <a href="http://stackoverflow.com/questions/308683/how-can-i-get-the-current-date-and-time-in-utc-or-gmt-in-java" target="_blank"> on stack overflow </a>.
+
+**String**: Using <a href="https://en.wikipedia.org/wiki/ISO_8601" target="_blank">ISO 8061 </a> encoding it's possible to define points in time, partial dates, intervals and durations. It's obviously easy to serialize and immutable. In case original date is in natural language and cannot be parsed, there is also the option to store it as it is. Maybe we could prepend a character like 'NL' to make sure it will be considered invalid ISO 8601. todo how to manage it in Javascript? we need complete ISO 8601 spec support.
+
 **Joda**: de facto standard library. Has immutable objects which are quite big and might bring problems on its own when serializing.
-**ThreeTen**: Java 8 new library for time. There is also an Extras (as of July 2015 not yet at 1.0) library with things like Interval. ThreeTen and Extras 
-has a backport to Java 6 and 7, but currently some Extras (like Interval) are not backported. 
 
-For reasons of simplicity in APIs we use String. To do time manipulations, currently Joda looks like the most stable option. 
+**ThreeTen**: Java 8 new library for time, made by the same author of Joda. There is also an Extras (as of July 2015 not yet at 1.0) library with things like Interval. ThreeTen and Extras  has a backport to Java 6 and 7, but currently some Extras (like Interval) are not backported.
+
+For reasons of simplicity in APIs we use String. To do time manipulations, currently Joda looks like the most stable option. Maybe in the future we can switch to ThreeTen.
 
 todo write more - What about formatting?
 
@@ -67,7 +73,7 @@ We don't use checked exceptions (the ones inheriting from `Exception`) and prefe
 
 Tests are normal Junit tests which are run during the build. todo write how to enable logging during testing.
 
-in the _dependencies_ section, add:
+in the `dependencies` section, add:
 
 ```xml
     <dependency>
