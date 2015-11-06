@@ -12,28 +12,33 @@ This wiki only holds information for people wishing to contribute to Odt commons
 
 ### Guidelines
 
-##### Avoiding boilerplate
+#### Avoiding boilerplate
 To avoid the indecent amount of boilerplate required by Java we generate immutable implementations from abstract classes using annotations of <a href="http://immutables.org" target="_blank"> immutables.org </a>, so we also follow its idioms. We usually configure _immutables_ by putting annotations
 <a href="https://github.com/opendatatrentino/odt-commons/blob/master/src/main/java/eu/trentorise/opendata/commons/BuilderStyle.java" target="_blank"> @BuilderStyle </a> for big classes and <a href="https://github.com/opendatatrentino/odt-commons/blob/master/src/main/java/eu/trentorise/opendata/commons/SimpleStyle.java" target="_blank"> @SimpleStyle  </a> for small ones.
 
-Notice that code generation should be done automatically by your IDE when you save the file above and only at compile time, there is no runtime dependency on _immutables.org_. So far we only tested NetBeans 8.0 and the only problem we found is that sometimes Netbeans forgets to notice generated classes have been updated. In this case a _Clean and Build_ solves the issue. When Netbeans is still so stubborn to not refresh classes, the last resort is modifying in some way the _pom.xml_, saving it and then reverting the change, this should do the trick.
+Notice that code generation should be done automatically by your IDE when you save the file above and only at compile time, there is no runtime dependency on _immutables.org_. See [Ide setup section](#id on possible problemse-setup) for more info on possible problems.
 
-##### Name casing
+#### Name casing
 We follow Google's <a href="http://google-styleguide.googlecode.com/svn/trunk/javaguide.html#s5.3-camel-case" target="_blank">naming coding style</a>.
 
-##### Libraries
+#### Libraries
 When a feature is not satisfactorily covered by vanilla Java 7 we use <a href="https://github.com/google/guava" target="_blank"> Guava library </a>. Code must work in a Java 7 environment.
 
-##### Collections
+#### Collections
 For collections we prefer <a href="https://code.google.com/p/guava-libraries/wiki/ImmutableCollectionsExplained" target="_blank"> Guava's immutable collections </a>
 
-##### Null values
+#### Null values
 Null values are generally avoided and empty objects used instead. When no good empty object is found (for example for dates), we use `null`, marking type with JSR-305 `@Nullable` annotation (we considered using <a href="https://code.google.com/p/guava-libraries/wiki/UsingAndAvoidingNullExplained#Optional">Guava's Optional&lt;T&gt;</a> but is a bit verbose and might give issues with json serialization)
 
-##### Logging
+#### Logging
 We use native Java logging (JUL), there's no need to have extra dependencies such as SLF4J.
 
-##### Internationalization
+#### Exceptions
+
+We don't use checked exceptions (the ones inheriting from `Exception`) and prefer runtime exceptions (that inherit from `RuntimeException`), so users can avoid try-catch boilerplate. Thrown exceptions _MUST_ be properly documented.
+
+
+#### Internationalization
 
  <a href="http://icu-project.org/apiref/icu4j/com/ibm/icu/text/MessageFormat.html" target="_blank">
 ICU4J MessageFormat</a> is adopted for localized string templates (although there is no dependency on ICU4J package).
@@ -43,7 +48,9 @@ ICU4J MessageFormat</a> is adopted for localized string templates (although ther
 
 todo actually Java Unified Expression language used by Validation api may also be a good option... todo write more.
 
-##### Dates and time
+
+
+#### Dates and time
 
 We would like to have
 
@@ -65,9 +72,79 @@ For reasons of simplicity in APIs we use String. To do time manipulations, curre
 
 todo write more - What about formatting?
 
-##### Exceptions
+##### Dirty Intervals Theory
 
-We don't use checked exceptions (the ones inheriting from `Exception`) and prefer runtime exceptions (that inherit from `RuntimeException`), so users can avoid try-catch boilerplate. Thrown exception _MUST_ be properly documented.
+A time interval to parse may be open, closed, completely unknown or have unknown start or end or  even have unparseable dates expressed in human language (sic)
+
+
+Here are some cases we might have: 
+TODO this is a super draft!
+
+already splitted?     | known format? | closed interval? | Example | do
+-------- | ---
+n | n | y | 20 Ottobre 2015 - 25 Novembre 2015 | save original string
+n | y | y | 2015-10-20/2015-11-25 | save original string, parse and split, save parts as ISO 8061
+y | n | y | {start:"20 Ottobre 2015" end: "25 Novembre 2015"} | save original string OR OBJECT?,  save parts as ISO 8061
+y | y | y|  |
+
+Possible fields where to store stuff:
+```
+startDate
+endDate
+
+originalStartDate
+originalEndDate
+originalInterval : String
+accurate:
+```
+
+
+##### Representing intervals
+
+TODO review according to code
+
+For now we use intervals expressed with in `PeriodOfTime` data structure:
+
+<a href="https://schema.org/startDate" target="_blank" >startDate</a>
+<a href="https://schema.org/startDate" target="_blank"> endDate</a>
+originalString
+
+First two fields are from in schema.org (although notice in schema.org doesn't seem to be an 'interval' data structure) and MIGHT be the result of some automated processing, while the originalString is the serialized form of whatever we find as input. If it is a string pair we join strings with `@traceprov@`
+
+When we serialize as string we use ISO 8061 intervals, i.e. `2007-03-01T13:00:00Z/2008-05-11T15:30:00Z` but also allowing open intervals
+
+
+
+
+### IDE setup
+
+#### Java and Maven
+We use JDK 7 and Maven 3.0.5
+
+#### Eclipse
+
+Eclipse seems to have less problems than Netbeans in handling Immutables annotations.
+
+Setup
+* install Eclipse Mars, in the flavor Eclipse Java EE IDE for Web Developers (4.5.0)
+* install and enable `m2e-apt` following these instructions: http://immutables.github.io/apt.html
+* install Checkstyle plugin http://eclipse-cs.sourceforge.net
+
+
+To open a project, just do File->Import->Maven->Existing Maven Projects
+
+
+#### Netbeans
+
+Setup
+* Install Netbeans 8.0.2
+* todo write about md plugin?
+
+In theory you just need to open the project and that's it. 
+
+NOTE: Currently there is a BIG issue with Netbeans not finding references to generated classes. When you have open two projects that use Immutables, you're likely to see `Cannot find symbol` errors highlighted in the ide and `ExceptionInInitializer` errors when running Maven tests with 'compile on save' turned on. In such cases a `mvn clean compile` should solve the issue. If you get thousands of `Cannot find symbol` errors, try issuing just one or more `mvn compile` to narrow down the errors.
+So if you need to handle many projects Eclipse is a better bet.
+
 
 ### Testing
 
