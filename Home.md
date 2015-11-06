@@ -1,14 +1,59 @@
 
-[Guidelines](Contributing#guidelines)
+[Ide setup](#ide-setup)
 
-[Testing](Contributing#testing)
+[Guidelines](#guidelines)
 
-[Deployment](Contributing#deployment)
+[Testing](#testing)
 
-[Documentation](Contributing#documentation)
+[Deployment](#deployment)
+
+[Documentation](#documentation)
 _________________________
 
-This wiki only holds information for people wishing to contribute to Odt commons library. For users, please refer to [the user docs template](https://github.com/opendatatrentino/odt-commons/blob/master/docs/README.md)
+This wiki only holds information for people wishing to contribute to projects of Open Data in Trentino. For users of the libraries, please refer to user docs templates stored within the projects, like [the odt-commons library user docs template](https://github.com/opendatatrentino/odt-commons/blob/master/docs/README.md)
+
+
+### IDE setup
+
+As IDE we currently prefer Eclipse, as  seems to have less problems than Netbeans in handling Immutables annotations.
+
+#### Java and Maven
+We use JDK 7 and Maven 3.0.5
+
+#### Eclipse
+
+Eclipse seems to have less problems than Netbeans in handling Immutables annotations.
+
+Setup
+* install Eclipse Mars, in the flavor Eclipse Java EE IDE for Web Developers (4.5.0)
+* install and enable `m2e-apt` following these instructions: http://immutables.github.io/apt.html
+* install `Checkstyle` plugin http://eclipse-cs.sourceforge.net
+* Assuming you have the downloaded with with git on your computer, do 
+
+`
+File->Import->Maven->Existing Maven project -> select directory where project is -> Click finish
+`
+
+* download <a href="https://github.com/opendatatrentino/odt-commons/raw/master/odt-eclipse-format-style.xml" target="_blank">
+odt-eclipse-format-style.xml</a> file from <a href="../blob/master/odt-eclipse-format-style.xml" target=_"blank">odt-commons repository </a>
+* set the project format style:
+
+`
+right click on newly created project -> Properties -> Java Code Style -> Check Enable project specific settings 
+Then as Active Profile, choose Import...  and select  the previously downloaded file.
+`
+
+#### Netbeans
+
+Setup
+* Install Netbeans 8.0.2
+* todo write about md plugin?
+
+In theory you just need to open the project and that's it. 
+
+NOTE: Currently there is a BIG issue with Netbeans not finding references to generated classes. When you have open two projects that use Immutables, you're likely to see `Cannot find symbol` errors highlighted in the ide and `ExceptionInInitializer` errors when running Maven tests with 'compile on save' turned on. In such cases a `mvn clean compile` should solve the issue. If you get thousands of `Cannot find symbol` errors, try issuing just one or more `mvn compile` to narrow down the errors.
+So if you need to handle many projects Eclipse is a better bet.
+
 
 ### Guidelines
 
@@ -76,7 +121,6 @@ todo write more - What about formatting?
 
 A time interval to parse may be open, closed, completely unknown or have unknown start or end or  even have unparseable dates expressed in human language (sic)
 
-
 Here are some cases we might have: 
 TODO this is a super draft!
 
@@ -103,7 +147,7 @@ accurate:
 
 TODO review according to code
 
-For now we use intervals expressed with in `PeriodOfTime` data structure:
+For now we use intervals expressed with in <a href="../blob/master/src/main/java/eu/trentorise/opendata/commons/APeriodOfTime.java" target="_blank">PeriodOfTime </a> data structure:
 
 <a href="https://schema.org/startDate" target="_blank" >startDate</a>
 <a href="https://schema.org/startDate" target="_blank"> endDate</a>
@@ -115,35 +159,6 @@ When we serialize as string we use ISO 8061 intervals, i.e. `2007-03-01T13:00:00
 
 
 
-
-### IDE setup
-
-#### Java and Maven
-We use JDK 7 and Maven 3.0.5
-
-#### Eclipse
-
-Eclipse seems to have less problems than Netbeans in handling Immutables annotations.
-
-Setup
-* install Eclipse Mars, in the flavor Eclipse Java EE IDE for Web Developers (4.5.0)
-* install and enable `m2e-apt` following these instructions: http://immutables.github.io/apt.html
-* install Checkstyle plugin http://eclipse-cs.sourceforge.net
-
-
-To open a project, just do File->Import->Maven->Existing Maven Projects
-
-
-#### Netbeans
-
-Setup
-* Install Netbeans 8.0.2
-* todo write about md plugin?
-
-In theory you just need to open the project and that's it. 
-
-NOTE: Currently there is a BIG issue with Netbeans not finding references to generated classes. When you have open two projects that use Immutables, you're likely to see `Cannot find symbol` errors highlighted in the ide and `ExceptionInInitializer` errors when running Maven tests with 'compile on save' turned on. In such cases a `mvn clean compile` should solve the issue. If you get thousands of `Cannot find symbol` errors, try issuing just one or more `mvn compile` to narrow down the errors.
-So if you need to handle many projects Eclipse is a better bet.
 
 
 ### Testing
