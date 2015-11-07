@@ -3,6 +3,8 @@
 
 [Guidelines](#guidelines)
 
+[Guidelines for time representation](#dates-and-time)
+
 [Testing](#testing)
 
 [Deployment](#deployment)
@@ -58,8 +60,7 @@ So if you need to handle many projects Eclipse is a better bet.
 ### Guidelines
 
 #### Avoiding boilerplate
-To avoid the indecent amount of boilerplate required by Java we generate immutable implementations from abstract classes using annotations of <a href="http://immutables.org" target="_blank"> immutables.org </a>, so we also follow its idioms. We usually configure _immutables_ by putting annotations
-<a href="https://github.com/opendatatrentino/odt-commons/blob/master/src/main/java/eu/trentorise/opendata/commons/BuilderStyle.java" target="_blank"> @BuilderStyle </a> for big classes and <a href="https://github.com/opendatatrentino/odt-commons/blob/master/src/main/java/eu/trentorise/opendata/commons/SimpleStyle.java" target="_blank"> @SimpleStyle  </a> for small ones.
+To avoid the indecent amount of boilerplate required by Java we generate immutable implementations from abstract classes using annotations of <a href="http://immutables.org" target="_blank"> immutables.org </a>, so we also follow its idioms. We usually configure _immutables_ by putting annotations <a href="https://github.com/opendatatrentino/odt-commons/blob/master/src/main/java/eu/trentorise/opendata/commons/BuilderStyle.java" target="_blank"> @BuilderStyle </a> for big classes and <a href="https://github.com/opendatatrentino/odt-commons/blob/master/src/main/java/eu/trentorise/opendata/commons/SimpleStyle.java" target="_blank"> @SimpleStyle  </a> for small ones.
 
 Notice that code generation should be done automatically by your IDE when you save the file above and only at compile time, there is no runtime dependency on _immutables.org_. See [Ide setup section](#id on possible problemse-setup) for more info on possible problems.
 
@@ -97,34 +98,64 @@ todo actually Java Unified Expression language used by Validation api may also b
 
 #### Dates and time
 
-We would like to have
+We would like to 
 
 * represent points in time, intervals, durations, and partial dates
-* immutable objects
+* have immutable objects
 * store the original date as string if it is expressed in natural language and cannot be converted to machine readable format
 
-Generally speaking in Java there are 4 ways to handle time:
 
-**Date and Calendar**: These classes are deprecated and not immutable. They also don't handle partial dates. Date is always UTC (number of milliseconds since the Unix epoch, which occurred at midnight January 1st 1970, UTC.) while Calendar can store the timezone. Careful with `Date.toString()`, which will use local timezone. More to read <a href="http://stackoverflow.com/questions/308683/how-can-i-get-the-current-date-and-time-in-utc-or-gmt-in-java" target="_blank"> on stack overflow </a>.
+In brief, in APIs we use:
 
-**String**: Using <a href="https://en.wikipedia.org/wiki/ISO_8601" target="_blank">ISO 8061 </a> encoding it's possible to define points in time, partial dates, intervals and durations. It's obviously easy to serialize and immutable. In case original date is in natural language and cannot be parsed, there is also the option to store it as it is. Maybe we could prepend a character like 'NL' to make sure it will be considered invalid ISO 8601. todo how to manage it in Javascript? we need complete ISO 8601 spec support.
+**single dates**:  `String` in `ISO8061` format. If the format is not known, we use the original string prepended by `unparseable:`. When we really want to model timestamps, we use `java.sql.Timestamp`.
+
+**intervals**: For intervals we use our <a href="../blob/master/src/main/java/eu/trentorise/opendata/commons/APeriodOfTime.java" target="_blank">APeriodOfTime </a> data structure.
+
+**durations**: <ul>
+<li><a href="https://en.wikipedia.org/wiki/ISO_8601#Durations" target="_blank">ISO 8601 Duration format</a>, like i.e. {@code P3Y6M4DT12H30M5S}
+ This format can be used when periodicity can be precisely defined
+(i.e. there is an update every second for sensor data) </li>
+<li>the empty string, in case duration is unspecified</li>
+</ul>
+
+
+**simple frequencies**: We use a `String` in one of the following formats:
+
+<li><a href="https://en.wikipedia.org/wiki/ISO_8601#Durations" target="_blank">ISO 8601 Duration format</a>, like i.e. {@code P3Y6M4DT12H30M5S}
+ This format can be used when periodicity can be precisely defined
+(i.e. there is an update every second for sensor data) </li>
+<li><a href="http://publications.europa.eu/mdr/authority/frequency/" target="_blank"> DCAT AP profile frequency codes</a>, like `BIWEEKLY` . Note these codes also include special frequencies such as `UNKNOWN`, `IRREGULAR`, `CONT` and `UPDATE_CONT`</li>
+<li>A string that can't be parsed as ISO duration nor as DCAT AP frequency codes (i.e. a string in natural language, like 'Every two weeks except during summer'). In this case the string MUST be prepended with `unparseable:`</li>
+<li>the empty string, in case frequency is unspecified</li>
+</ul>
+
+**complex frequencies**: todo
+
+** time manipulations** : To do time manipulations, currently `Joda` looks like the most stable option, but we don't expose its objects in API and as dependency it must be maven shaded. Maybe in the future we can switch to `ThreeTen`.
+
+
+##### Handling time in Java
+
+If you're interested in Java time bla bla, here follows a non-mandatory recap of time representation possibilities for single dates, which are roughly 4:
+
+**Java Date, Timestamp, Calendar**: These classes are deprecated and not immutable. They also don't handle partial dates. `Date` is always UTC (number of milliseconds since the Unix epoch, which occurred at midnight January 1st 1970, UTC.). `java.sql.Timestamp` extends `Date` and adds a nanoseconds field. Inherits all the problems of Date and adds others, like surprising behaviours when it is considered as a generic `Date` ignoring the nanoseconds field. `Calendar` can store the timezone. Careful with `Date.toString()`, which will use local timezone. More to read <a href="http://stackoverflow.com/questions/308683/how-can-i-get-the-current-date-and-time-in-utc-or-gmt-in-java" target="_blank"> on stack overflow </a>.
+
+**String**: Using <a href="https://en.wikipedia.org/wiki/ISO_8601" target="_blank">ISO 8061 </a> encoding it's possible to define points in time, partial dates, intervals and durations. It's obviously easy to serialize and immutable. In case original date is in natural language and format is unknown, there is also the option to store it as it is, prepended with `unparseable:` to prevent interpreting it as ISO8061. Todo how to manage it in Javascript? we need complete ISO 8601 spec support.
 
 **Joda**: de facto standard library. Has immutable objects which are quite big and might bring problems on its own when serializing.
 
-**ThreeTen**: Java 8 new library for time, made by the same author of Joda. There is also an Extras (as of July 2015 not yet at 1.0) library with things like Interval. ThreeTen and Extras  has a backport to Java 6 and 7, but currently some Extras (like Interval) are not backported.
+**ThreeTen**: Java 8 new library for time, made by the same author of `Joda`. There is also an Extras (as of July 2015 not yet at 1.0) library with things like Interval. `ThreeTen` and `Extras`  has a backport to Java 6 and 7, but currently some `Extras` (like `Interval`) are not backported.
 
-For reasons of simplicity in APIs we use String. To do time manipulations, currently Joda looks like the most stable option. Maybe in the future we can switch to ThreeTen.
 
-todo write more - What about formatting?
 
 ##### Dirty Intervals Theory
 
-A time interval to parse may be open, closed, completely unknown or have unknown start or end or  even have unparseable dates expressed in human language (sic)
+A time interval to parse may be bounded, unbounded, completely unknown or have unknown start or end or  even have unparseable dates expressed in human language (sic)
 
-Here are some cases we might have: 
+Here are some cases we might have:
 TODO this is a super draft!
 
-already splitted?     | known format? | closed interval? | Example | do
+already splitted?     | known format? | bounded interval? | Example | do
 -------- | ---
 n | n | y | 20 Ottobre 2015 - 25 Novembre 2015 | save original string
 n | y | y | 2015-10-20/2015-11-25 | save original string, parse and split, save parts as ISO 8061
@@ -145,21 +176,19 @@ accurate:
 
 ##### Representing intervals
 
-TODO review according to code
+For now we use intervals expressed with in <a href="../blob/master/src/main/java/eu/trentorise/opendata/commons/APeriodOfTime.java" target="_blank">APeriodOfTime </a> data structure. We took inspiration from schema.org and <a href="https://joinup.ec.europa.eu/system/files/project/dcat-ap_version_1.1.pdf" target="_blank">DCAT AP 1.1</a>, which specifies dublin core `PeriodOfTime`
 
-For now we use intervals expressed with in <a href="../blob/master/src/main/java/eu/trentorise/opendata/commons/APeriodOfTime.java" target="_blank">PeriodOfTime </a> data structure:
 
+schema.org fields:
 <a href="https://schema.org/startDate" target="_blank" >startDate</a>
-<a href="https://schema.org/startDate" target="_blank"> endDate</a>
-originalString
+<a href="https://schema.org/endDate" target="_blank"> endDate</a>
+ 
+##### Durations
 
-First two fields are from in schema.org (although notice in schema.org doesn't seem to be an 'interval' data structure) and MIGHT be the result of some automated processing, while the originalString is the serialized form of whatever we find as input. If it is a string pair we join strings with `@traceprov@`
+todo
 
-When we serialize as string we use ISO 8061 intervals, i.e. `2007-03-01T13:00:00Z/2008-05-11T15:30:00Z` but also allowing open intervals
-
-
-
-
+##### Frequencies
+todo
 
 ### Testing
 
