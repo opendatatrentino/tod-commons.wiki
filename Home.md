@@ -107,11 +107,11 @@ We would like to
 
 In brief, in APIs we use:
 
-**single dates**:  `String` in `ISO8061` format. If the format is not known, we use the original string prepended by `unparseable:`. When we really want to model timestamps, we use `java.sql.Timestamp`.
+**for single dates**:  `String` in `ISO8061` format. If the format is not known, we use the original string prepended by `unparseable:`. When we really want to model timestamps, we use `java.sql.Timestamp`.
 
-**intervals**: For intervals we use our <a href="../blob/master/src/main/java/eu/trentorise/opendata/commons/APeriodOfTime.java" target="_blank">APeriodOfTime </a> data structure.
+**for intervals**: For intervals we use our <a href="../blob/master/src/main/java/eu/trentorise/opendata/commons/APeriodOfTime.java" target="_blank">APeriodOfTime </a> data structure.
 
-**durations**: <ul>
+**for durations**: <ul>
 <li><a href="https://en.wikipedia.org/wiki/ISO_8601#Durations" target="_blank">ISO 8601 Duration format</a>, like i.e. {@code P3Y6M4DT12H30M5S}
  This format can be used when periodicity can be precisely defined
 (i.e. there is an update every second for sensor data) </li>
@@ -119,7 +119,7 @@ In brief, in APIs we use:
 </ul>
 
 
-**simple frequencies**: We use a `String` in one of the following formats:
+**for simple frequencies**: We use a `String` in one of the following formats:
 
 <li><a href="https://en.wikipedia.org/wiki/ISO_8601#Durations" target="_blank">ISO 8601 Duration format</a>, like i.e. {@code P3Y6M4DT12H30M5S}
  This format can be used when periodicity can be precisely defined
@@ -129,9 +129,9 @@ In brief, in APIs we use:
 <li>the empty string, in case frequency is unspecified</li>
 </ul>
 
-**complex frequencies**: todo
+**for complex frequencies**: todo
 
-** time manipulations** : To do time manipulations, currently `Joda` looks like the most stable option, but we don't expose its objects in API and as dependency it must be maven shaded. Maybe in the future we can switch to `ThreeTen`.
+**for time manipulations** : To do time manipulations, currently `Joda` looks like the most stable option, but we don't expose its objects in API and as dependency it must be maven shaded. Maybe in the future we can switch to `ThreeTen`.
 
 
 ##### Handling time in Java
