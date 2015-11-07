@@ -12,7 +12,7 @@
 [Documentation](#documentation)
 _________________________
 
-This wiki only holds information for people wishing to contribute to projects of Open Data in Trentino. For users of the libraries, please refer to user docs templates stored within the projects, like [the odt-commons library user docs template](https://github.com/opendatatrentino/odt-commons/blob/master/docs/README.md)
+This wiki only holds information for people wishing to contribute to projects of Open Data in Trentino. For users of the libraries, please refer to user docs templates stored within the projects, like [the tod-commons library user docs template](https://github.com/opendatatrentino/tod-commons/blob/master/docs/README.md)
 
 
 ### IDE setup
@@ -36,8 +36,8 @@ Setup
 File->Import->Maven->Existing Maven project -> select directory where project is -> Click finish
 `
 
-* download <a href="https://github.com/opendatatrentino/odt-commons/raw/master/odt-eclipse-format-style.xml" target="_blank">
-odt-eclipse-format-style.xml</a> file from <a href="../blob/master/odt-eclipse-format-style.xml" target=_"blank">odt-commons repository </a>
+* download <a href="https://github.com/opendatatrentino/tod-commons/raw/master/tod-eclipse-format-style.xml" target="_blank">
+tod-eclipse-format-style.xml</a> file from <a href="../blob/master/tod-eclipse-format-style.xml" target=_"blank">tod-commons repository </a>
 * set the project format style:
 
 `
@@ -60,7 +60,7 @@ So if you need to handle many projects Eclipse is a better bet.
 ### Guidelines
 
 #### Avoiding boilerplate
-To avoid the indecent amount of boilerplate required by Java we generate immutable implementations from abstract classes using annotations of <a href="http://immutables.org" target="_blank"> immutables.org </a>, so we also follow its idioms. We usually configure _immutables_ by putting annotations <a href="https://github.com/opendatatrentino/odt-commons/blob/master/src/main/java/eu/trentorise/opendata/commons/BuilderStyle.java" target="_blank"> @BuilderStyle </a> for big classes and <a href="https://github.com/opendatatrentino/odt-commons/blob/master/src/main/java/eu/trentorise/opendata/commons/SimpleStyle.java" target="_blank"> @SimpleStyle  </a> for small ones.
+To avoid the indecent amount of boilerplate required by Java we generate immutable implementations from abstract classes using annotations of <a href="http://immutables.org" target="_blank"> immutables.org </a>, so we also follow its idioms. We usually configure _immutables_ by putting annotations <a href="https://github.com/opendatatrentino/tod-commons/blob/master/src/main/java/eu/trentorise/opendata/commons/BuilderStyle.java" target="_blank"> @BuilderStyle </a> for big classes and <a href="https://github.com/opendatatrentino/tod-commons/blob/master/src/main/java/eu/trentorise/opendata/commons/SimpleStyle.java" target="_blank"> @SimpleStyle  </a> for small ones.
 
 Notice that code generation should be done automatically by your IDE when you save the file above and only at compile time, there is no runtime dependency on _immutables.org_. See [Ide setup section](#id on possible problemse-setup) for more info on possible problems.
 
@@ -199,7 +199,7 @@ in the `dependencies` section, add:
 ```xml
     <dependency>
       <groupId>eu.trentorise.opendata.commons</groupId>
-      <artifactId>odt-commons</artifactId>
+      <artifactId>tod-commons</artifactId>
       <version>X.Y.Z-SNAPSHOT</version>
     </dependency>
 ```
@@ -208,7 +208,7 @@ where _X.Y.Z_ is the current version
 
 ### Deployment
 
-To enable deployment, please see [odt-super-pom deploy prerequisites](https://github.com/opendatatrentino/odt-super-pom#deploy-prerequisites)
+To enable deployment, please see [tod-super-pom deploy prerequisites](https://github.com/opendatatrentino/tod-super-pom#deploy-prerequisites)
 
 ### Snapshot deployment
 
