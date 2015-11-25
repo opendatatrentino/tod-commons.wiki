@@ -230,3 +230,13 @@ right click on the project -> Custom -> Deploy to Sonatype
 ### Documentation
 
 For documentation we use the program <a href="https://github.com/opendatatrentino/josman" target="_blank">Josman</a> and follow its guidelines
+
+
+### Creating a new project
+
+If you create a new project with annotations from Immutables, and no classes are generated, follow this checklist:
+
+- did you tell maven/ide to use at least java 7 as platform?
+- are annotation processors enabled generally in your ide? If not, enable them or enable them at least on per-app level
+- in Eclipse: update the project frequently with Project->Clean , or selecting the project in Project Explorer and hitting F5
+
