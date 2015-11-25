@@ -45,6 +45,11 @@ right click on newly created project -> Properties -> Java Code Style -> Check E
 Then as Active Profile, choose Import...  and select  the previously downloaded file.
 `
 
+If there are issues in compiling, try the following:
+* update the project frequently with Project->Clean
+* select the project in Project Explorer and hitting F5
+* select the project in Project Explorer and select `Delete` (will not delete project from disk unless you explicitly say so in pop up). Then do File-Import -> from Maven
+
 #### Netbeans
 
 Setup
@@ -238,5 +243,4 @@ If you create a new project with annotations from Immutables, and no classes are
 
 - did you tell maven/ide to use at least java 7 as platform?
 - are annotation processors enabled generally in your ide? If not, enable them or enable them at least on per-app level
-- in Eclipse: update the project frequently with Project->Clean , or selecting the project in Project Explorer and hitting F5
 
