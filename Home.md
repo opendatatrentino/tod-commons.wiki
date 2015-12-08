@@ -40,10 +40,14 @@ File->Import->Maven->Existing Maven project -> select directory where project is
 tod-eclipse-format-style.xml</a> file from <a href="../blob/master/tod-eclipse-format-style.xml" target=_"blank">tod-commons repository </a>
 * set the project format style:
 
-`
-right click on newly created project -> Properties -> Java Code Style -> Check Enable project specific settings 
+```
+right click on newly created project 
+-> Properties 
+-> Java Code Style 
+-> Check Enable project specific settings 
+
 Then as Active Profile, choose Import...  and select  the previously downloaded file.
-`
+```
 
 If there are issues in compiling, try the following:
 * update the project frequently with Project->Clean
@@ -112,21 +116,21 @@ We would like to
 
 In brief, in APIs we use:
 
-**for single dates**:  `String` in `ISO8061` format. If the format is not known, we use the original string prepended by `unparseable:`. When we really want to model timestamps, we use `java.sql.Timestamp`.
+**For single dates**:  `String` in `ISO8061` format. If the format is not known, we use the original string prepended by `unparseable:`. When we really want to model timestamps, we use `java.sql.Timestamp`.
 
-**for intervals**: For intervals we use our <a href="../blob/master/src/main/java/eu/trentorise/opendata/commons/APeriodOfTime.java" target="_blank">APeriodOfTime </a> data structure.
+**For intervals**: For intervals we use our <a href="../blob/master/src/main/java/eu/trentorise/opendata/commons/APeriodOfTime.java" target="_blank">APeriodOfTime </a> data structure.
 
-**for durations**: <ul>
-<li><a href="https://en.wikipedia.org/wiki/ISO_8601#Durations" target="_blank">ISO 8601 Duration format</a>, like i.e. {@code P3Y6M4DT12H30M5S}
+**For durations**: <ul>
+<li><a href="https://en.wikipedia.org/wiki/ISO_8601#Durations" target="_blank">ISO 8601 Duration format</a>, like i.e. `P3Y6M4DT12H30M5S`
  This format can be used when periodicity can be precisely defined
 (i.e. there is an update every second for sensor data) </li>
 <li>the empty string, in case duration is unspecified</li>
 </ul>
 
 
-**for simple frequencies**: We use a `String` in one of the following formats:
+**For simple frequencies**: We use a `String` in one of the following formats:
 
-<li><a href="https://en.wikipedia.org/wiki/ISO_8601#Durations" target="_blank">ISO 8601 Duration format</a>, like i.e. {@code P3Y6M4DT12H30M5S}
+<li><a href="https://en.wikipedia.org/wiki/ISO_8601#Durations" target="_blank">ISO 8601 Duration format</a>, like i.e. `P3Y6M4DT12H30M5S`
  This format can be used when periodicity can be precisely defined
 (i.e. there is an update every second for sensor data) </li>
 <li><a href="http://publications.europa.eu/mdr/authority/frequency/" target="_blank"> DCAT AP profile frequency codes</a>, like `BIWEEKLY` . Note these codes also include special frequencies such as `UNKNOWN`, `IRREGULAR`, `CONT` and `UPDATE_CONT`</li>
@@ -134,9 +138,9 @@ In brief, in APIs we use:
 <li>the empty string, in case frequency is unspecified</li>
 </ul>
 
-**for complex frequencies**: todo
+**For complex frequencies**: todo
 
-**for time manipulations** : To do time manipulations, currently `Joda` looks like the most stable option, but we don't expose its objects in API and as dependency it must be maven shaded. Maybe in the future we can switch to `ThreeTen`.
+**For time manipulations** : To do time manipulations, currently `Joda` looks like the most stable option, but we don't expose its objects in API and as dependency it must be maven shaded. Maybe in the future we can switch to `ThreeTen`.
 
 
 ##### Handling time in Java
@@ -161,7 +165,7 @@ Here are some cases we might have:
 TODO this is a super draft!
 
 already splitted?     | known format? | bounded interval? | Example | do
--------- | ---
+-------- |
 n | n | y | 20 Ottobre 2015 - 25 Novembre 2015 | save original string
 n | y | y | 2015-10-20/2015-11-25 | save original string, parse and split, save parts as ISO 8061
 y | n | y | {start:"20 Ottobre 2015" end: "25 Novembre 2015"} | save original string OR OBJECT?,  save parts as ISO 8061
@@ -185,7 +189,9 @@ For now we use intervals expressed with in <a href="../blob/master/src/main/java
 
 
 schema.org fields:
+
 <a href="https://schema.org/startDate" target="_blank" >startDate</a>
+
 <a href="https://schema.org/endDate" target="_blank"> endDate</a>
  
 ##### Durations
