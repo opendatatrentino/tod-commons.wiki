@@ -164,12 +164,12 @@ A time interval to parse may be bounded, unbounded, completely unknown or have u
 Here are some cases we might have:
 TODO this is a super draft!
 
-already splitted?     | known format? | bounded interval? | Example | do
--------- |
-n | n | y | 20 Ottobre 2015 - 25 Novembre 2015 | save original string
-n | y | y | 2015-10-20/2015-11-25 | save original string, parse and split, save parts as ISO 8061
-y | n | y | {start:"20 Ottobre 2015" end: "25 Novembre 2015"} | save original string OR OBJECT?,  save parts as ISO 8061
-y | y | y|  |
+|already splitted?     | known format? | bounded interval? | Example | do
+|----------------------|---------------|-------------------|---------|----
+|n | n | y | 20 Ottobre 2015 - 25 Novembre 2015 | save original string
+|n | y | y | 2015-10-20/2015-11-25 | save original string, parse and split, save parts as ISO 8061
+|y | n | y | {start:"20 Ottobre 2015" end: "25 Novembre 2015"} | save original string OR OBJECT?,  save parts as ISO 8061
+|y | y | y|  |||
 
 Possible fields where to store stuff:
 ```
