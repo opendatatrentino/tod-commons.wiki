@@ -20,7 +20,7 @@ This wiki only holds information for people wishing to contribute to projects of
 As IDE we currently prefer Eclipse, as  seems to have less problems than Netbeans in handling Immutables annotations.
 
 #### Java and Maven
-We use JDK 7 and Maven 3.0.5
+We use JDK 7 and Maven 3.3.9
 
 #### Eclipse
 
