@@ -133,7 +133,8 @@ In brief, in APIs we use:
 <li><a href="https://en.wikipedia.org/wiki/ISO_8601#Durations" target="_blank">ISO 8601 Duration format</a>, like i.e. `P3Y6M4DT12H30M5S`
  This format can be used when periodicity can be precisely defined
 (i.e. there is an update every second for sensor data) </li>
-<li><a href="http://publications.europa.eu/mdr/authority/frequency/" target="_blank"> DCAT AP profile frequency codes</a>, like `BIWEEKLY` . Note these codes also include special frequencies such as `UNKNOWN`, `IRREGULAR`, `CONT` and `UPDATE_CONT`</li>
+<li><a href="http://publications.europa.eu/mdr/authority/frequency/" target="_blank"> DCAT AP profile frequency codes</a>(in particular, the <a href="http://publications.europa.eu/mdr/resource/authority/frequency/html/frequencies-eng.html" target=_blank">HTML version</a>), like `BIWEEKLY` . 
+Note these codes also include special frequencies such as `UNKNOWN`, `IRREGULAR`, `CONT` and `UPDATE_CONT`</li>
 <li>A string that can't be parsed as ISO duration nor as DCAT AP frequency codes (i.e. a string in natural language, like 'Every two weeks except during summer'). In this case the string MUST be prepended with `unparseable:`</li>
 <li>the empty string, in case frequency is unspecified</li>
 </ul>
