@@ -26,15 +26,18 @@ We use JDK 7 and Maven 3.3.9
 
 Eclipse seems to have less problems than Netbeans in handling Immutables annotations.
 
-Setup
+##### Eclipse Setup
+
 * install Eclipse Mars, in the flavor Eclipse Java EE IDE for Web Developers (4.5.0)
 * install and enable `m2e-apt` following these instructions: http://immutables.github.io/apt.html
 * install `Checkstyle` plugin http://eclipse-cs.sourceforge.net
-* Assuming you have the downloaded with with git on your computer, do 
+* Assuming you have the downloaded source files with git on your computer, do 
 
 `
 File->Import->Maven->Existing Maven project -> select directory where project is -> Click finish
 `
+
+##### Eclipse formatting 
 
 * download <a href="https://github.com/opendatatrentino/tod-commons/raw/master/tod-eclipse-format-style.xml" target="_blank">
 tod-eclipse-format-style.xml</a> file from <a href="../blob/master/tod-eclipse-format-style.xml" target=_"blank">tod-commons repository </a>
@@ -48,6 +51,8 @@ right click on newly created project
 
 Then as Active Profile, choose Import...  and select  the previously downloaded file.
 ```
+
+##### Eclipse issues
 
 If there are issues in compiling, try the following:
 * update the project frequently with Project->Clean
